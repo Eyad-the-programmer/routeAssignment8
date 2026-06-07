@@ -1,0 +1,34 @@
+/**
+ * Bonus — LeetCode: Roman to Integer
+ * https://leetcode.com/problems/roman-to-integer/
+ *
+ * @param {string} s
+ * @return {number}
+ */
+const romanToInt = (s) => {
+  const map = {
+    I: 1,
+    V: 5,
+    X: 10,
+    L: 50,
+    C: 100,
+    D: 500,
+    M: 1000,
+  };
+
+  let result = 0;
+
+  for (let i = 0; i < s.length; i++) {
+    const current = map[s[i]];
+    const next = map[s[i + 1]];
+
+    // If current is less than next value, subtract (e.g. IV = 4, IX = 9)
+    if (next && current < next) {
+      result -= current;
+    } else {
+      result += current;
+    }
+  }
+
+  return result;
+};
